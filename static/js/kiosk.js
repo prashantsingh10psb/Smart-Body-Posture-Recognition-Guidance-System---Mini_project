@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Services
   const overlayRenderer = new VisualOverlayRenderer(canvasEl);
+  const audioService = new AudioGuidanceService();
   const sensorService = new SensorSimulationService("sensor-stage-container", "ecg-canvas");
   const dashboard = new AnalyticsDashboardController();
 
@@ -273,6 +274,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // Render Errors List
     renderErrorsList(errors);
 
+    // Audio Guidance Prompts
+    if (feedback.shouldSpeak && feedback.audioPrompt) {
+      audioService.speak(feedback.audioPrompt);
+    }
+
     // Sensor Activation Trigger (Auto-trigger after 2.5s hold)
     if (isTriggered && !measurementInProgress) {
       triggerKioskHardwareScan();
@@ -307,6 +313,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // 7. Trigger Kiosk Hardware Scan & Log Analytics
   async function triggerKioskHardwareScan() {
     measurementInProgress = true;
+    audioService.playSuccessChime();
+    audioService.speak("Posture verified. Starting measurement. Please remain still.", true);
 
     statusBannerEl.className = "hud-status-banner status-triggered";
     statusTextEl.textContent = "⚡ Posture Held! Sensor Measurement in Progress...";
@@ -347,6 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
           })
         });
 
+        audioService.speak("Measurement successfully captured. Thank you.", true);
         setTimeout(() => {
           measurementInProgress = false;
           resetPostureState();
@@ -367,8 +376,15 @@ document.addEventListener("DOMContentLoaded", () => {
     holdTextEl.textContent = "Hold posture for 2.5s to start scan";
   }
 
+  // 8. Audio guidance toggle
+  const audioToggleBtn = document.getElementById("btn-toggle-voice");
+  audioToggleBtn.addEventListener("click", () => {
+    const isNowOn = audioService.toggle();
+    audioToggleBtn.textContent = isNowOn ? "🔊 Voice: ON" : "🔇 Voice: OFF";
+    audioToggleBtn.classList.toggle("active", isNowOn);
+  });
 
-  // 8. Modals (Analytics & Calibration)
+  // 9. Modals (Analytics & Calibration)
   document.getElementById("btn-open-analytics").addEventListener("click", () => dashboard.openAnalytics());
   document.getElementById("btn-close-analytics").addEventListener("click", () => dashboard.closeAnalytics());
   document.getElementById("btn-open-calibration").addEventListener("click", () => dashboard.openCalibration());

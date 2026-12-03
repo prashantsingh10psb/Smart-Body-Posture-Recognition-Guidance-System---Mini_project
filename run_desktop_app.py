@@ -20,6 +20,7 @@ from src.pose.landmarks import POSE_CONNECTIONS, PoseLandmark
 from src.rules.engine import PostureRuleEngine
 from src.controller.state_machine import PostureStateMachine, PostureState
 from src.controller.feedback_controller import FeedbackController
+from src.tts.tts_engine import TTSEngine
 
 
 def draw_hud(frame, state_info, eval_result, feedback, current_mode, fps):
@@ -125,6 +126,7 @@ def main():
     rule_engine = PostureRuleEngine()
     state_machine = PostureStateMachine(hold_duration=2.5)
     feedback_controller = FeedbackController()
+    tts = TTSEngine()
 
     cap = cv2.VideoCapture(0)
     if not cap.isOpened():
@@ -137,6 +139,7 @@ def main():
 
     current_mode = "BP"
     prev_time = time.time()
+    tts.speak("Smart posture system initialized. Blood pressure check active.")
 
     print("\n[DesktopApp] Camera active. Showing window...")
     print("Controls: [1] BP  [2] Weight  [3] ECG  [Q] Quit")
@@ -169,6 +172,12 @@ def main():
                 person_present=person_detected,
             )
 
+            if feedback["shouldSpeak"] and feedback["audioPrompt"]:
+                tts.speak(feedback["audioPrompt"])
+
+            if state_info.get("isTriggered"):
+                tts.speak(f"Posture verified for {current_mode}. Starting scan.")
+
             # Calculate FPS
             now = time.time()
             fps = 1.0 / (now - prev_time) if (now - prev_time) > 0 else 20.0
@@ -187,19 +196,23 @@ def main():
                 current_mode = "BP"
                 state_machine.reset_session()
                 feedback_controller.reset()
+                tts.speak("Switched to blood pressure check.")
             elif key == ord('2'):
                 current_mode = "Weight"
                 state_machine.reset_session()
                 feedback_controller.reset()
+                tts.speak("Switched to weight and stance check.")
             elif key == ord('3'):
                 current_mode = "ECG"
                 state_machine.reset_session()
                 feedback_controller.reset()
+                tts.speak("Switched to E C G diagnostic scan.")
 
     finally:
         cap.release()
         cv2.destroyAllWindows()
         detector.close()
+        tts.stop()
         print("\n[DesktopApp] Exited cleanly.")
 
 

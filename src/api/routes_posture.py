@@ -63,7 +63,7 @@ def analyze_posture():
         errors=eval_result["errors"],
     )
 
-    # Process visual feedback
+    # Process feedback (audio debounce, visual message)
     feedback_result = feedback_controller.process_errors(
         errors=eval_result["errors"],
         person_present=person_detected,
@@ -85,6 +85,8 @@ def analyze_posture():
         "statusMessage": sm_result["statusMessage"],
         "feedback": {
             "visualMessage": feedback_result["visualMessage"],
+            "audioPrompt": feedback_result["audioPrompt"],
+            "shouldSpeak": feedback_result["shouldSpeak"],
         },
         "latencyMs": processing_latency_ms,
     }), 200
@@ -152,6 +154,8 @@ def analyze_frame():
         "statusMessage": sm_result["statusMessage"],
         "feedback": {
             "visualMessage": feedback_result["visualMessage"],
+            "audioPrompt": feedback_result["audioPrompt"],
+            "shouldSpeak": feedback_result["shouldSpeak"],
         },
         "latencyMs": latency_ms,
     }), 200

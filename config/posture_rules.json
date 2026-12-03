@@ -14,12 +14,8 @@
           "maxAllowed": 18.0,
           "severity": "CRITICAL",
           "visualMessage": "Sit up straight against the backrest",
-          "highlightJoints": [
-            "LEFT_SHOULDER",
-            "RIGHT_SHOULDER",
-            "LEFT_HIP",
-            "RIGHT_HIP"
-          ]
+          "audioPrompt": "Please sit up straight against the backrest.",
+          "highlightJoints": ["LEFT_SHOULDER", "RIGHT_SHOULDER", "LEFT_HIP", "RIGHT_HIP"]
         },
         {
           "id": "BP_UNCROSSED_LEGS",
@@ -29,12 +25,8 @@
           "maxAllowed": 0.05,
           "severity": "CRITICAL",
           "visualMessage": "Uncross your legs and keep feet flat on the floor",
-          "highlightJoints": [
-            "LEFT_KNEE",
-            "RIGHT_KNEE",
-            "LEFT_ANKLE",
-            "RIGHT_ANKLE"
-          ]
+          "audioPrompt": "Please uncross your legs and place both feet flat on the floor.",
+          "highlightJoints": ["LEFT_KNEE", "RIGHT_KNEE", "LEFT_ANKLE", "RIGHT_ANKLE"]
         },
         {
           "id": "BP_ARM_HEART_LEVEL",
@@ -44,14 +36,8 @@
           "maxAllowed": 0.15,
           "severity": "WARNING",
           "visualMessage": "Rest your arm on the table at heart level",
-          "highlightJoints": [
-            "LEFT_ELBOW",
-            "LEFT_WRIST",
-            "LEFT_SHOULDER",
-            "RIGHT_ELBOW",
-            "RIGHT_WRIST",
-            "RIGHT_SHOULDER"
-          ]
+          "audioPrompt": "Please rest your arm flat on the armrest at chest height.",
+          "highlightJoints": ["LEFT_ELBOW", "LEFT_WRIST", "LEFT_SHOULDER", "RIGHT_ELBOW", "RIGHT_WRIST", "RIGHT_SHOULDER"]
         },
         {
           "id": "BP_HEAD_LEVEL",
@@ -61,13 +47,8 @@
           "maxAllowed": 25.0,
           "severity": "INFO",
           "visualMessage": "Keep your head up and look forward",
-          "highlightJoints": [
-            "NOSE",
-            "LEFT_EAR",
-            "RIGHT_EAR",
-            "LEFT_SHOULDER",
-            "RIGHT_SHOULDER"
-          ]
+          "audioPrompt": "Please keep your head up and look straight ahead.",
+          "highlightJoints": ["NOSE", "LEFT_EAR", "RIGHT_EAR", "LEFT_SHOULDER", "RIGHT_SHOULDER"]
         }
       ]
     },
@@ -84,14 +65,8 @@
           "maxAllowed": 10.0,
           "severity": "CRITICAL",
           "visualMessage": "Stand tall and centered on the scale",
-          "highlightJoints": [
-            "LEFT_SHOULDER",
-            "RIGHT_SHOULDER",
-            "LEFT_HIP",
-            "RIGHT_HIP",
-            "LEFT_ANKLE",
-            "RIGHT_ANKLE"
-          ]
+          "audioPrompt": "Please stand up straight in the center of the platform.",
+          "highlightJoints": ["LEFT_SHOULDER", "RIGHT_SHOULDER", "LEFT_HIP", "RIGHT_HIP", "LEFT_ANKLE", "RIGHT_ANKLE"]
         },
         {
           "id": "WT_BALANCED_FEET",
@@ -101,12 +76,8 @@
           "maxAllowed": 0.08,
           "severity": "WARNING",
           "visualMessage": "Distribute your weight evenly on both feet",
-          "highlightJoints": [
-            "LEFT_HIP",
-            "RIGHT_HIP",
-            "LEFT_ANKLE",
-            "RIGHT_ANKLE"
-          ]
+          "audioPrompt": "Please balance your weight evenly on both feet.",
+          "highlightJoints": ["LEFT_HIP", "RIGHT_HIP", "LEFT_ANKLE", "RIGHT_ANKLE"]
         },
         {
           "id": "WT_ARMS_AT_SIDES",
@@ -116,12 +87,8 @@
           "maxAllowed": 28.0,
           "severity": "WARNING",
           "visualMessage": "Keep your arms relaxed at your sides without leaning on rails",
-          "highlightJoints": [
-            "LEFT_SHOULDER",
-            "LEFT_WRIST",
-            "RIGHT_SHOULDER",
-            "RIGHT_WRIST"
-          ]
+          "audioPrompt": "Please release the handrails and let your arms hang relaxed.",
+          "highlightJoints": ["LEFT_SHOULDER", "LEFT_WRIST", "RIGHT_SHOULDER", "RIGHT_WRIST"]
         }
       ]
     },
@@ -138,12 +105,8 @@
           "maxAllowed": 15.0,
           "severity": "CRITICAL",
           "visualMessage": "Sit back comfortably and keep your spine upright",
-          "highlightJoints": [
-            "LEFT_SHOULDER",
-            "RIGHT_SHOULDER",
-            "LEFT_HIP",
-            "RIGHT_HIP"
-          ]
+          "audioPrompt": "Please sit back and keep your back supported.",
+          "highlightJoints": ["LEFT_SHOULDER", "RIGHT_SHOULDER", "LEFT_HIP", "RIGHT_HIP"]
         },
         {
           "id": "ECG_UNCROSSED_LEGS",
@@ -153,12 +116,8 @@
           "maxAllowed": 0.05,
           "severity": "CRITICAL",
           "visualMessage": "Keep feet flat on the floor and uncross legs",
-          "highlightJoints": [
-            "LEFT_KNEE",
-            "RIGHT_KNEE",
-            "LEFT_ANKLE",
-            "RIGHT_ANKLE"
-          ]
+          "audioPrompt": "Please place both feet flat on the floor without crossing legs.",
+          "highlightJoints": ["LEFT_KNEE", "RIGHT_KNEE", "LEFT_ANKLE", "RIGHT_ANKLE"]
         },
         {
           "id": "ECG_ARMS_RESTING",
@@ -168,12 +127,8 @@
           "maxAllowed": 20.0,
           "severity": "CRITICAL",
           "visualMessage": "Rest forearms gently on the sensor pads",
-          "highlightJoints": [
-            "LEFT_ELBOW",
-            "LEFT_WRIST",
-            "RIGHT_ELBOW",
-            "RIGHT_WRIST"
-          ]
+          "audioPrompt": "Please place your forearms gently on the sensor plates.",
+          "highlightJoints": ["LEFT_ELBOW", "LEFT_WRIST", "RIGHT_ELBOW", "RIGHT_WRIST"]
         },
         {
           "id": "ECG_STILLNESS",
@@ -183,12 +138,8 @@
           "maxAllowed": 0.02,
           "severity": "WARNING",
           "visualMessage": "Stay relaxed and remain still",
-          "highlightJoints": [
-            "LEFT_SHOULDER",
-            "RIGHT_SHOULDER",
-            "LEFT_WRIST",
-            "RIGHT_WRIST"
-          ]
+          "audioPrompt": "Please stay relaxed and avoid moving during the scan.",
+          "highlightJoints": ["LEFT_SHOULDER", "RIGHT_SHOULDER", "LEFT_WRIST", "RIGHT_WRIST"]
         }
       ]
     }
